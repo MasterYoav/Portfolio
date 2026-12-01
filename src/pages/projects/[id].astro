@@ -43,6 +43,15 @@ const osGlyph: Record<string, string> = { macOS: '/download-icons/apple-logo.png
               Download for {d.os}
             </a>
         ))}
+        {project.site && (
+          <>
+            <a class={btn()} href={`${project.site}/download`}>
+              <img src={osGlyph.macOS} alt="" width="16" height="16" class="size-4 object-contain dark:invert" />
+              Download for macOS
+            </a>
+            <a class={btn('outline')} href={project.site}>Visit the website →</a>
+          </>
+        )}
         {project.gameUrl && (
           <a class={btn()} href="#play">Play now ↓</a>
         )}

@@ -30,10 +30,22 @@ export type Project = {
   status?: string; // shown when the project isn't released yet
   repo?: string; // owner/name on GitHub
   gameUrl?: string;
+  site?: string; // the project's own website (its downloads live there when the repo is private)
 };
 
 // Newest activity first.
 export const projects: Project[] = [
+  {
+    id: 'dollar',
+    name: '$ multiplexer',
+    category: 'Developer tool',
+    platform: 'macOS · iPhone',
+    blurb: 'One terminal for all your agents: a native multiplexer around the agent CLIs you already pay for, with terminals that outlive the window, an agents sidebar and Files and Git beside the work.',
+    icon: '/project-icons/dollar.png',
+    accent: '#c9c3bd',
+    stack: ['Swift', 'SwiftUI', 'AppKit', 'Ghostty', 'CloudKit'],
+    site: '/$',
+  },
   {
     id: 'xbot',
     name: 'xBot',
