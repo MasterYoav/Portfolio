@@ -1,0 +1,142 @@
+---
+// yope.dev/$: the landing page for $ multiplexer. A page of its own (not the portfolio's layout):
+// a dark hero band with the app drawn in HTML, then a light page of serif headlines.
+import Shell from './_shell.astro';
+
+const features = [
+  { n: '01', title: 'Terminals that outlive the window', body: 'A background service owns every shell. Quit $ and your agents, dev servers and editors keep running. It comes back after a crash and restores your spaces when you log in.' },
+  { n: '02', title: 'Every agent at a glance', body: 'The agents sidebar shows who is working, who needs you and who finished, reported by the agents themselves. Peek at a pane, and get a notification when one is waiting on you.' },
+  { n: '03', title: 'Files and Git beside the work', body: 'A live tree of the focused pane’s folder, its changes and diffs. Stage by file or hunk, commit, switch branches and sync without leaving the terminal.' },
+];
+
+const grid = [
+  { k: 'panes', title: 'Spaces, tabs and panes', body: 'Drawn by Ghostty’s engine. Split right or down, drag panes to rearrange them, zoom one with a shortcut.' },
+  { k: 'browser', title: 'A browser and a simulator, as panes', body: 'Open a web page or an iOS simulator beside your terminals, with touch, rotation and folding phones.' },
+  { k: 'rings', title: 'Usage you can see', body: 'Each platform’s logo inside a ring that fills as you use its limit: green, then orange, then red.' },
+  { k: 'palette', title: 'A command for everything', body: 'The command palette, a shortcut for every command and 890 live themes.' },
+  { k: 'docs', title: 'Markdown, images and text', body: 'Double-click a file in Files: Markdown renders and edits in place, images open beside you, text opens ready to edit.' },
+  { k: 'setup', title: 'Set up in one sheet', body: 'First run installs your agent CLIs with each vendor’s own installer, in tabs you can watch.' },
+];
+
+const agents = ['Claude Code', 'Codex', 'Gemini CLI', 'GitHub Copilot', 'opencode', 'Cursor CLI', 'Amp', 'Aider', 'lazygit'];
+---
+<Shell title="$ multiplexer: one terminal for all your agents" description="A native macOS terminal multiplexer built around the agent CLIs you already pay for. Terminals that outlive the window, an agents sidebar, Files and Git, and more.">
+  <header class="nav">
+    <a class="brand" href="/$"><img src="/dollar/mark.png" alt="" width="22" height="22" /> multiplexer</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#agents">Agents</a>
+      <a href="/">Yoav Peretz</a>
+    </nav>
+    <a class="pill dark" href="/$/download">Download</a>
+  </header>
+
+  <section class="hero">
+    <div class="smoke" aria-hidden="true"></div>
+    <p class="kicker enter" style="--d:0">One terminal for all your agents</p>
+    <div class="cta enter" style="--d:1">
+      <a class="pill light" href="/$/download"> Download for macOS</a>
+      <span>macOS 26 · Apple silicon</span>
+    </div>
+    <h1 class="wordmark enter" style="--d:2"><img src="/dollar/mark.png" alt="$ multiplexer" /></h1>
+
+    <div class="window rise" aria-label="The $ multiplexer window: an agents sidebar beside two terminal panes">
+      <div class="bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="tab on"><b class="dot work"></b>claude · api</span>
+        <span class="tab"><b class="dot done"></b>codex · web</span>
+        <span class="tab"><b class="dot"></b>zsh</span>
+        <span class="plus">+</span>
+      </div>
+      <div class="body">
+        <aside class="side">
+          <p class="label">Agents</p>
+          <p class="agent"><b class="dot work"></b>Claude Code<small>Working · api</small></p>
+          <p class="agent"><b class="dot need"></b>Gemini CLI<small>Needs you · docs</small></p>
+          <p class="agent"><b class="dot done"></b>Codex<small>Finished · web</small></p>
+          <div class="rings"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /><circle class="fill" cx="18" cy="18" r="15" pathLength="100" style="--p:62" /></svg><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /><circle class="fill warn" cx="18" cy="18" r="15" pathLength="100" style="--p:81" /></svg></div>
+        </aside>
+        <div class="pane focus"><pre data-type>~/api ➜ claude
+✻ Reading src/routes/users.ts
+✻ Adding pagination to GET /users
+  ✓ 3 files changed, tests pass
+✻ Waiting for your review…</pre></div>
+        <div class="pane"><pre data-type data-delay="900">~/web ➜ npm run dev
+  ▲ ready on http://localhost:3000
+  ○ compiled /dashboard in 412ms
+  ○ compiled /settings in 188ms</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="features">
+    <h2 class="reveal">Your agents keep working. You keep shipping.</h2>
+    <div class="sticky-wrap" style={`--n:${features.length}`}>
+      <div class="sticky">
+        <ol class="list">
+          {features.map((f, i) => (
+            <li data-i={i} class={i === 0 ? 'on' : ''}>
+              <button type="button"><small>{f.n}</small><strong>{f.title}</strong><span>{f.body}</span></button>
+            </li>
+          ))}
+        </ol>
+        <div class="stage" aria-hidden="true">
+          <div class="scene on" data-i="0">
+            <div class="mini"><p class="t">Quit $</p><p class="mono dim">ycore · 3 shells · 2 agents</p><p class="mono">● api  claude   still running</p><p class="mono">● web  npm dev  still running</p><p class="mono">● docs gemini   still running</p></div>
+          </div>
+          <div class="scene" data-i="1">
+            <div class="mini"><p class="t">Agents</p><p class="row"><b class="dot work"></b>Claude Code <em>working</em></p><p class="row"><b class="dot need"></b>Gemini CLI <em>needs you</em></p><p class="row"><b class="dot done"></b>Codex <em>finished</em></p><div class="toast">Gemini CLI needs you</div></div>
+          </div>
+          <div class="scene" data-i="2">
+            <div class="mini"><p class="t">Changes</p><p class="mono add">+ export const pageSize = 50</p><p class="mono del">- const limit = 100</p><p class="mono add">+ return paginate(rows, pageSize)</p><p class="row commit">Commit 2 files</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-sec">
+    <h2 class="reveal">Built for how you actually work</h2>
+    <div class="grid">
+      {grid.map((g, i) => (
+        <article class={`card reveal k-${g.k}`} style={`--d:${i % 3}`}>
+          <div class="art" aria-hidden="true">
+            {g.k === 'panes' && <div class="split"><i></i><i></i><i></i></div>}
+            {g.k === 'browser' && <div class="duo"><span class="web">localhost:3000</span><span class="phone"></span></div>}
+            {g.k === 'rings' && <div class="ringrow">{[38, 77, 93].map((p) => <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /><circle class={`fill ${p > 90 ? 'hot' : p > 75 ? 'warn' : ''}`} cx="18" cy="18" r="15" pathLength="100" style={`--p:${p}`} /></svg>)}</div>}
+            {g.k === 'palette' && <div class="pal"><span class="q">split</span><span>Split Right <kbd>⌘D</kbd></span><span>Split Down <kbd>⇧⌘D</kbd></span></div>}
+            {g.k === 'docs' && <div class="docs"><span># Notes</span><span class="code"><b>func</b> main() {'{'}</span></div>}
+            {g.k === 'setup' && <div class="setup">{['Claude Code', 'Codex', 'lazygit'].map((a) => <span>✓ {a}</span>)}</div>}
+          </div>
+          <h3>{g.title}</h3>
+          <p>{g.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="agents" id="agents">
+    <h2 class="reveal">Bring the agents<br /><em>you already pay for</em></h2>
+    <div class="marquees" aria-label={agents.join(', ')}>
+      {[0, 1, 2].map((r) => (
+        <div class={`marquee ${r % 2 ? 'rev' : ''}`} aria-hidden="true">
+          <div class="track">{[...agents, ...agents].map((a, i) => <span class="chip"><b class={`dot ${['work', 'done', 'need'][(i + r) % 3]}`}></b>{a}</span>)}</div>
+        </div>
+      ))}
+    </div>
+    <p class="note reveal">$ drives the CLIs on your own subscriptions. No new account, no middleman, nothing between you and your agents.</p>
+  </section>
+
+  <section class="final">
+    <div class="glow" aria-hidden="true"></div>
+    <img class="appicon reveal" src="/dollar/icon.png" alt="" width="112" height="112" />
+    <h2 class="reveal">Ready to ship?</h2>
+    <a class="pill dark reveal" href="/$/download"> Download $ multiplexer</a>
+    <p class="small reveal">Version 1.0 · macOS 26 · Apple silicon · signed and notarized · iPhone app coming soon</p>
+  </section>
+
+  <footer class="foot">
+    <span><img src="/dollar/mark.png" alt="" width="16" height="16" /> multiplexer</span>
+    <span>Designed and built by <a href="/">Yoav Peretz</a></span>
+  </footer>
+</Shell>

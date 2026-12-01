@@ -1,0 +1,34 @@
+---
+// yope.dev/$/download: starts the download of the current .dmg and says what to do next.
+import Shell from './_shell.astro';
+// The notarized .dmg, in the portfolio project's public Blob store (dollar-downloads). One per release.
+const DMG = 'https://fjkw06urs5q945sc.public.blob.vercel-storage.com/multiplexer-1.0.0.dmg';
+const VERSION = '1.0.0';
+---
+<Shell title="Download $ multiplexer" description="Download $ multiplexer for macOS.">
+  <header class="nav light">
+    <a class="brand" href="/$"><img src="/dollar/mark.png" alt="" width="22" height="22" /> multiplexer</a>
+    <nav><a href="/$">Overview</a></nav>
+  </header>
+  <section class="final" style="min-height: 100vh; align-content: center;">
+    <div class="glow" aria-hidden="true"></div>
+    <img class="appicon" src="/dollar/icon.png" alt="" width="112" height="112" />
+    {DMG ? (
+      <>
+        <h2>Your download is starting</h2>
+        <p class="small">$ multiplexer {VERSION} · macOS 26 · Apple silicon. Not starting? <a href={DMG} style="text-decoration: underline">Download it here</a>.</p>
+        <ol class="small" style="text-align: left; display: grid; gap: 6px;">
+          <li>Open the .dmg and drag $ multiplexer to Applications.</li>
+          <li>Open it, and allow its terminal service in System Settings › Login Items.</li>
+          <li>The first-run sheet sets up your agent CLIs.</li>
+        </ol>
+        <meta http-equiv="refresh" content={`1; url=${DMG}`} />
+      </>
+    ) : (
+      <>
+        <h2>Almost ready</h2>
+        <p class="small">The download goes live here soon. <a href="/$" style="text-decoration: underline">Back to $ multiplexer</a></p>
+      </>
+    )}
+  </section>
+</Shell>
